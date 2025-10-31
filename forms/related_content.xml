@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ @package   RadicalMart - Related for Content
+  ~ @copyright Copyright (c) 2024 Fictionlabs. All rights reserved.
+  ~ @license   GNU/GPL license: http://www.gnu.org/copyleft/gpl.html
+  -->
+
+<form>
+    <fields name="attribs">
+        <fieldset name="radicalmartrelated" label="PLG_CONTENT_RADICALMARTRELATED_FIELDSET_LABEL">
+            <field name="radicalmart_related_enable" type="radio"
+                   label="PLG_CONTENT_RADICALMARTRELATED_ENABLE_LABEL"
+                   default="0"
+                   class="btn-group"
+                   layout="joomla.form.field.radio.switcher">
+                <option value="0">JNO</option>
+                <option value="1">JYES</option>
+            </field>
+
+            <field name="radicalmart_related_products" type="subform"
+                   parentclass="stack"
+                   fieldname="product"
+                   formControl="radicalmart_related"
+                   layout="joomla.form.field.subform.repeatable"
+                   multiple="true"
+                   hiddenLabel="true">
+                <form>
+                    <field name="id" type="sql"
+                           label="PLG_CONTENT_RADICALMARTRELATED_PRODUCT_LABEL"
+                           class="input-large"
+                           query="SELECT id, title FROM #__radicalmart_products WHERE state = 1"
+                           key_field="id"
+                           value_field="title"
+                           required="true"/>
+                    
+                    <field name="text" type="text"
+                           label="PLG_CONTENT_RADICALMARTRELATED_NOTE_LABEL"
+                           class="input-large w-100"/>
+                </form>
+            </field>
+        </fieldset>
+    </fields>
+</form>
